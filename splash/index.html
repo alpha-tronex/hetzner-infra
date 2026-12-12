@@ -1,277 +1,474 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alphatronex</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="description" content="Personal projects & automation — Alpha Thiam">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Tronex LLC</title>
+<meta name="claude:search" content="Splash page for Alpha Tronex LLC, a software development company that builds web apps, mobile apps and AI automation. A bold blue hero with an illustrated browser window and phones linked by circuit lines, then services, featured projects, a four-step process, the founder's background and a contact band. A company homepage or agency landing page.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07142b);
+--ink:light-dark(#0c1626,#e9eff8);
+--mute:light-dark(#4c5666,#a7b3c6);
+--blue:#0b4aa2;
+--deep:light-dark(#0b4aa2,#0a2a5e);
+--sky:#38c4ff;
+--steel:light-dark(#eef1f5,#0d1d3a);
+--line:light-dark(#dbe1ea,#1d3158);
+--card:light-dark(#ffffff,#0c1c39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.primary{background:#fff;color:#0b4aa2}
+.primary:hover{background:#e3f5ff}
+.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.ghost:hover{background:rgba(255,255,255,.1)}
 
-    :root {
-      --bg:      #0d0d0d;
-      --surface: #141414;
-      --border:  #222;
-      --accent:  #6ee7b7;
-      --dim:     #555;
-      --text:    #e5e5e5;
-      --muted:   #888;
-    }
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Sora,sans-serif;letter-spacing:-.01em}
+.mark span{color:#b9c6d8;font-weight:700}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:#dbe6f5;font-weight:500;border-radius:8px}
+nav ul a:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-    }
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{color:#d6e2f2;margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;color:#c2d1e6;font-size:15px}
+.facts b{display:block;font:700 26px Sora,sans-serif;color:#fff}
+.art{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:620px;margin-inline:auto}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.pulse.d2{animation-delay:.8s}.pulse.d3{animation-delay:1.6s}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 
-    /* ── Hero ─────────────────────────────────────────────────── */
-    .hero {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
+/* services */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mute)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.svc{padding:26px;border-radius:14px;background:var(--steel)}
+.svc svg{width:44px;height:44px;margin-bottom:18px}
+.svc p{color:var(--mute);margin-top:10px}
+.svc small{display:block;margin-top:14px;font-size:14px;color:var(--ink);font-weight:500}
 
-    .logo {
-      font-size: 2.4rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #fff;
-    }
+/* work */
+.work{background:var(--steel)}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,3vw,36px);border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.proj+.proj{margin-top:20px}
+.proj .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .proj .tag{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .proj .tag{color:var(--sky)}}
+.proj p{color:var(--mute);margin-top:12px}
+.proj ul{margin:16px 0 0;padding-left:20px;color:var(--ink)}
+.proj li+li{margin-top:6px}
+.stat{display:flex;align-items:baseline;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stat b{font:800 clamp(34px,4vw,48px)/1 Sora,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .stat b{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--sky)}}
+.stat span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--steel);color:var(--ink)}
+.live{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--blue)}
+:root[data-theme=dark] .live{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .live{color:var(--sky)}}
+.shot{width:100%;height:auto;display:block;border-radius:12px}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.proj .shot{order:-1}}
 
-    .logo span {
-      color: var(--accent);
-    }
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:8px}
+.step{padding:24px 22px 0 0;border-top:3px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--bg)}
+.step:last-child::before{background:var(--sky)}
+.step p{color:var(--mute);margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
 
-    .tagline {
-      margin-top: 0.6rem;
-      font-size: 1rem;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
+/* founder */
+.founder .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.founder .lead{color:var(--mute);margin-top:18px}
+.bars{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.row .bar{grid-column:1/-1;height:10px;border-radius:6px;background:var(--steel);overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.row.now .bar i{background:var(--sky)}
+.row span{color:var(--mute);font-size:14px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.creds div{flex:1 1 200px;padding:16px 18px;border-radius:12px;border:1px solid var(--line)}
+.creds b{display:block;font-family:Sora,sans-serif}
+.creds span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.founder .wrap{grid-template-columns:minmax(0,1fr)}}
 
-    /* ── Links ────────────────────────────────────────────────── */
-    .links {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1.75rem;
-      flex-wrap: wrap;
-    }
-
-    .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1.1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: border-color .2s, color .2s;
-    }
-
-    .link-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .link-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    /* ── Projects ─────────────────────────────────────────────── */
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-      width: 100%;
-      max-width: 700px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.4rem;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .2s, transform .2s;
-      display: block;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-icon {
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .card-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .card-tag {
-      display: inline-block;
-      margin-top: 0.9rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: rgba(110,231,183,0.08);
-      border-radius: 4px;
-      padding: 0.2rem 0.5rem;
-    }
-
-    /* ── Footer ───────────────────────────────────────────────── */
-    footer {
-      margin-top: 3.5rem;
-      font-size: 0.75rem;
-      color: var(--dim);
-    }
-  </style>
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p.lead{color:#d6e2f2;margin-top:16px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;display:grid;gap:14px}
+.card a{text-decoration:none;font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.card span{display:block;color:#b9c9de;font-size:14px;font-weight:400}
+.copy{justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.1)}
+.copy:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:light-dark(#082f6b,#050e1f);color:#b9c9de;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.band{padding-block:24px}
+</style>
 </head>
 <body>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="logo">alpha<span>tronex</span></div>
-    <p class="tagline">Personal projects &amp; automation</p>
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Alpha Tronex home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 6h14l20 52H45l-4-11H21l-4 11H4z" fill="#fff"/><path d="M31 6h7l20 52H45z" fill="#b9c6d8"/><path d="M25 37h12l-6-17z" fill="#0b4aa2"/><ellipse cx="32" cy="36" rx="30" ry="9" fill="none" stroke="#38c4ff" stroke-width="3.5" transform="rotate(-16 32 36)"/></svg>
+      <b>Alpha<span>tronex</span></b>
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <div class="links">
-      <!-- GitHub -->
-      <a class="link-btn" href="https://github.com/alpha-tronex" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58
-            0-.28-.01-1.02-.01-2-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75
-            -1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99
-            .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22
-            -.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0
-            2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84
-            1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0
-            1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.57 22.3 24 17.8 24 12.5
-            24 5.87 18.63.5 12 .5z"/>
-        </svg>
-        GitHub
-      </a>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Software built to work, and work for you.</h1>
+      <p class="lead">Alpha Tronex LLC designs, builds and ships web apps, mobile apps and AI automation for businesses in regulated, data-heavy fields: legal, healthcare, insurance and finance. One senior engineer, from first call to production.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Start a project</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+      <div class="facts">
+        <div><b>20+ years</b>building enterprise software</div>
+        <div><b>3 products</b>designed and built in-house</div>
+        <div><b>Web · mobile · AI</b>one team, end to end</div>
+      </div>
+    </div>
 
-      <!-- LinkedIn -->
-      <a class="link-btn" href="https://www.linkedin.com/in/alpha-thiam-26509545/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13
-            1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85
-            3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14
-            2.07 2.07 0 0 1 0 4.14zM3.56 20.45h3.56V9H3.56v11.45zM22.22
-            0H1.78C.8 0 0 .78 0 1.73v20.54C0 23.22.8 24 1.78 24h20.44c.98
-            0 1.78-.78 1.78-1.73V1.73C24 .78 23.2 0 22.22 0z"/>
-        </svg>
-        LinkedIn
-      </a>
+    <svg class="art" viewBox="0 0 640 520" role="img" aria-label="Illustration: a web app window and two phone apps, linked by circuit lines to an automation hub">
+      <defs>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eef8"/></linearGradient>
+        <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38c4ff"/><stop offset="1" stop-color="#1679d8"/></linearGradient>
+        <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3443"/><stop offset="1" stop-color="#11161f"/></linearGradient>
+      </defs>
+      <!-- far orbit -->
+      <ellipse cx="330" cy="290" rx="300" ry="120" fill="none" stroke="#2f6cc0" stroke-width="2" transform="rotate(-14 330 290)"/>
+      <ellipse cx="330" cy="290" rx="250" ry="92" fill="none" stroke="#2a63b3" stroke-width="1.5" stroke-dasharray="4 8" transform="rotate(-14 330 290)"/>
 
-      <!-- Email -->
-      <a class="link-btn" href="mailto:alphatronex@gmail.com">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0
-            2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-        Email
-      </a>
+      <!-- circuit traces -->
+      <g fill="none" stroke="#7fd3ff" stroke-width="2.5" stroke-linecap="round">
+        <path d="M300 250 V300 H330"/>
+        <path d="M455 330 H410 V316 H372"/>
+        <path d="M160 410 V350 H300"/>
+      </g>
+      <g fill="#38c4ff">
+        <circle class="pulse" cx="300" cy="250" r="5"/>
+        <circle class="pulse d2" cx="455" cy="330" r="5"/>
+        <circle class="pulse d3" cx="160" cy="410" r="5"/>
+      </g>
+
+      <!-- browser window: case dashboard -->
+      <g>
+        <rect x="58" y="44" width="380" height="250" rx="14" fill="#04193d" opacity=".35" transform="translate(10 14)"/>
+        <rect x="58" y="44" width="380" height="250" rx="14" fill="url(#glass)"/>
+        <path d="M72 44h352a14 14 0 0 1 14 14v18H58V58a14 14 0 0 1 14-14z" fill="#dfe7f2"/>
+        <circle cx="80" cy="60" r="5" fill="#f06b5d"/><circle cx="97" cy="60" r="5" fill="#f5c04e"/><circle cx="114" cy="60" r="5" fill="#5cc97a"/>
+        <rect x="140" y="53" width="200" height="14" rx="7" fill="#fff"/>
+        <rect x="58" y="76" width="86" height="218" fill="#0b4aa2"/>
+        <rect x="70" y="92" width="58" height="8" rx="4" fill="#7fd3ff"/>
+        <rect x="70" y="112" width="48" height="7" rx="3.5" fill="#5d8fd6"/>
+        <rect x="70" y="128" width="54" height="7" rx="3.5" fill="#5d8fd6"/>
+        <rect x="70" y="144" width="42" height="7" rx="3.5" fill="#5d8fd6"/>
+        <rect x="160" y="92" width="120" height="12" rx="6" fill="#0c1626"/>
+        <text x="160" y="125" font-family="Inter,sans-serif" font-size="11" fill="#4c5666">Ask: total income for this case?</text>
+        <rect x="160" y="134" width="262" height="1" fill="#dbe1ea"/>
+        <!-- bars -->
+        <g fill="#0b4aa2">
+          <rect x="166" y="200" width="22" height="60" rx="3"/>
+          <rect x="198" y="180" width="22" height="80" rx="3"/>
+          <rect x="230" y="214" width="22" height="46" rx="3"/>
+          <rect x="262" y="166" width="22" height="94" rx="3"/>
+        </g>
+        <rect x="294" y="150" width="22" height="110" rx="3" fill="#38c4ff"/>
+        <rect x="160" y="260" width="164" height="2" fill="#b9c6d8"/>
+        <rect x="338" y="150" width="84" height="52" rx="8" fill="#eaf6ff"/>
+        <text x="348" y="172" font-family="Sora,sans-serif" font-size="16" font-weight="700" fill="#0b4aa2">96%</text>
+        <text x="348" y="190" font-family="Inter,sans-serif" font-size="10" fill="#4c5666">agent accuracy</text>
+        <rect x="338" y="210" width="84" height="50" rx="8" fill="#f2f5f9"/>
+        <rect x="348" y="222" width="52" height="7" rx="3.5" fill="#b9c6d8"/>
+        <rect x="348" y="238" width="38" height="7" rx="3.5" fill="#b9c6d8"/>
+      </g>
+
+      <!-- hub -->
+      <g>
+        <ellipse cx="350" cy="342" rx="44" ry="10" fill="#04193d" opacity=".35"/>
+        <circle cx="350" cy="306" r="38" fill="url(#hub)"/>
+        <path d="M350 268a38 38 0 0 1 38 38h-12a26 26 0 0 0-26-26z" fill="#ffffff" opacity=".35"/>
+        <path d="M341 290l-12 20h14l-6 18 20-26h-14l8-12z" fill="#fff"/>
+        <text x="350" y="364" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#d6e2f2">automation</text>
+      </g>
+
+      <!-- phone 1: quiz -->
+      <g transform="translate(468 150) rotate(6)">
+        <rect x="8" y="12" width="120" height="236" rx="22" fill="#04193d" opacity=".35"/>
+        <rect width="120" height="236" rx="22" fill="url(#phone)"/>
+        <rect x="7" y="8" width="106" height="220" rx="16" fill="#fff"/>
+        <rect x="42" y="14" width="36" height="8" rx="4" fill="#11161f"/>
+        <text x="18" y="46" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#0c1626">Quiz 4 of 12</text>
+        <rect x="18" y="54" width="84" height="6" rx="3" fill="#e3e9f2"/>
+        <rect x="18" y="54" width="34" height="6" rx="3" fill="#38c4ff"/>
+        <rect x="18" y="72" width="84" height="8" rx="4" fill="#0c1626"/>
+        <rect x="18" y="86" width="64" height="8" rx="4" fill="#0c1626"/>
+        <rect x="18" y="106" width="84" height="22" rx="7" fill="#f2f5f9"/>
+        <rect x="18" y="134" width="84" height="22" rx="7" fill="#0b4aa2"/>
+        <path d="M86 140l4 5 8-9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="18" y="162" width="84" height="22" rx="7" fill="#f2f5f9"/>
+        <rect x="18" y="194" width="84" height="22" rx="11" fill="#0c1626"/>
+        <text x="60" y="209" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#fff">Submit</text>
+      </g>
+
+      <!-- phone 2: translator -->
+      <g transform="translate(92 330) rotate(-8)">
+        <rect x="8" y="12" width="110" height="170" rx="20" fill="#04193d" opacity=".35"/>
+        <rect width="110" height="170" rx="20" fill="url(#phone)"/>
+        <rect x="7" y="8" width="96" height="154" rx="14" fill="#fff"/>
+        <text x="16" y="34" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#4c5666">EN → ES</text>
+        <rect x="16" y="42" width="66" height="20" rx="10" fill="#f2f5f9"/>
+        <text x="24" y="56" font-family="Inter,sans-serif" font-size="9" fill="#0c1626">Good morning</text>
+        <rect x="28" y="68" width="66" height="20" rx="10" fill="#0b4aa2"/>
+        <text x="36" y="82" font-family="Inter,sans-serif" font-size="9" fill="#fff">Buenos días</text>
+        <g fill="#38c4ff"><rect x="34" y="104" width="4" height="12" rx="2"/><rect x="42" y="99" width="4" height="22" rx="2"/><rect x="50" y="95" width="4" height="30" rx="2"/><rect x="58" y="101" width="4" height="18" rx="2"/><rect x="66" y="106" width="4" height="8" rx="2"/></g>
+        <circle cx="55" cy="142" r="12" fill="#f06b5d"/>
+        <rect x="51" y="136" width="8" height="12" rx="4" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we build</h2>
+      <p class="lead">Ready-to-run software, from a single automated workflow to a full product with web, mobile and AI. Everything ships with tests, CI/CD and hosting you control.</p>
+    </div>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Products we've built and run</h2>
+      <p class="lead">These aren't mock-ups. Alpha Tronex designed, built and deployed each one, and runs them on its own infrastructure.</p>
+    </div>
+
+    <article class="proj">
+      <div>
+        <span class="tag">Legal tech · AI agent</span>
+        <h3>FAIS: family-law case management</h3>
+        <p>A case management platform for Florida family-law firms, rebuilt from a legacy .NET Web Forms app into Angular and Node.js. Each firm gets its own deployment, with data on an encrypted volume.</p>
+        <ul>
+          <li>Reads pay stubs and statements and pre-fills the financial affidavit</li>
+          <li>Built-in Florida child support guidelines calculator</li>
+          <li>AI Query: a tool-calling agent that answers plain-English questions about a firm's cases, using guarded, read-only queries</li>
+        </ul>
+        <div class="stat"><b>80% → 96%</b><span>AI Query accuracy on a 42-question benchmark, measured with an eval harness</span></div>
+        <div class="chips"><span>Angular</span><span>Node.js</span><span>TypeScript</span><span>MongoDB</span><span>OpenAI</span><span>Docker</span></div>
+        <a class="live" href="https://www.faislaw.com">faislaw.com ↗</a>
+      </div>
+      <svg class="shot" viewBox="0 0 520 330" role="img" aria-label="FAIS financial affidavit screen with income lines filled from uploaded documents">
+        <rect width="520" height="330" rx="12" fill="#0b4aa2"/>
+        <rect x="24" y="24" width="472" height="282" rx="10" fill="#fff"/>
+        <text x="46" y="60" font-family="Sora,sans-serif" font-size="17" font-weight="700" fill="#0c1626">Financial affidavit</text>
+        <text x="46" y="82" font-family="Inter,sans-serif" font-size="12" fill="#4c5666">Section I · Present monthly gross income</text>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#0c1626">
+          <rect x="46" y="100" width="428" height="40" rx="8" fill="#f2f5f9"/><text x="60" y="125">Salary or wages</text><text x="378" y="125" font-weight="600">$5,240.00</text>
+          <rect x="46" y="148" width="428" height="40" rx="8" fill="#f2f5f9"/><text x="60" y="173">Bonuses and commissions</text><text x="390" y="173" font-weight="600">$410.00</text>
+          <rect x="46" y="196" width="428" height="40" rx="8" fill="#f2f5f9"/><text x="60" y="221">Interest and dividends</text><text x="398" y="221" font-weight="600">$36.20</text>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11" font-weight="600">
+          <rect x="250" y="110" width="104" height="20" rx="10" fill="#eaf6ff"/><text x="261" y="124" fill="#0b4aa2">From 6 pay stubs</text>
+          <rect x="250" y="158" width="104" height="20" rx="10" fill="#eaf6ff"/><text x="268" y="172" fill="#0b4aa2">From 2 stubs</text>
+          <rect x="250" y="206" width="104" height="20" rx="10" fill="#eaf6ff"/><text x="261" y="220" fill="#0b4aa2">From statement</text>
+        </g>
+        <rect x="46" y="254" width="140" height="34" rx="8" fill="#0b4aa2"/>
+        <text x="116" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Review and save</text>
+        <text x="474" y="276" text-anchor="end" font-family="Inter,sans-serif" font-size="11" fill="#7a8494">Sample figures</text>
+      </svg>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="tag">Education · Web + mobile</span>
+        <h3>Quiz Master</h3>
+        <p>A full-stack quiz platform: an admin and student web app with a companion iOS and Android app. Admins group students into cohorts that control which quizzes they see. Scores are always recalculated on the server, so a student can't change their own result.</p>
+        <div class="chips"><span>Angular 20</span><span>Node / Express</span><span>MongoDB</span><span>Expo / React Native</span><span>JWT auth</span></div>
+        <a class="live" href="https://quizmaster.alphatronex.com">quizmaster.alphatronex.com ↗</a>
+      </div>
+      <svg class="shot" viewBox="0 0 520 300" role="img" aria-label="Quiz Master admin screen with cohorts and a phone showing a quiz">
+        <rect width="520" height="300" rx="12" fill="#e3edf9"/>
+        <rect x="24" y="24" width="330" height="252" rx="10" fill="#fff"/>
+        <text x="44" y="58" font-family="Sora,sans-serif" font-size="16" font-weight="700" fill="#0c1626">Cohorts</text>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#0c1626">
+          <rect x="44" y="74" width="290" height="44" rx="8" fill="#f2f5f9"/><text x="58" y="100">Spring cohort</text><rect x="214" y="88" width="100" height="8" rx="4" fill="#dbe1ea"/><rect x="214" y="88" width="78" height="8" rx="4" fill="#0b4aa2"/>
+          <rect x="44" y="126" width="290" height="44" rx="8" fill="#f2f5f9"/><text x="58" y="152">Summer cohort</text><rect x="214" y="140" width="100" height="8" rx="4" fill="#dbe1ea"/><rect x="214" y="140" width="52" height="8" rx="4" fill="#0b4aa2"/>
+          <rect x="44" y="178" width="290" height="44" rx="8" fill="#f2f5f9"/><text x="58" y="204">Guest</text><rect x="214" y="192" width="100" height="8" rx="4" fill="#dbe1ea"/><rect x="214" y="192" width="24" height="8" rx="4" fill="#38c4ff"/>
+        </g>
+        <text x="44" y="250" font-family="Inter,sans-serif" font-size="11" fill="#7a8494">Sample data</text>
+        <g transform="translate(378 40)">
+          <rect width="118" height="230" rx="22" fill="#11161f"/>
+          <rect x="7" y="8" width="104" height="214" rx="16" fill="#fff"/>
+          <text x="18" y="44" font-family="Sora,sans-serif" font-size="11" font-weight="700" fill="#0c1626">Result</text>
+          <circle cx="59" cy="100" r="34" fill="none" stroke="#e3e9f2" stroke-width="10"/>
+          <circle cx="59" cy="100" r="34" fill="none" stroke="#0b4aa2" stroke-width="10" stroke-dasharray="180 214" transform="rotate(-90 59 100)"/>
+          <text x="59" y="106" text-anchor="middle" font-family="Sora,sans-serif" font-size="17" font-weight="700" fill="#0c1626">84%</text>
+          <rect x="18" y="154" width="82" height="8" rx="4" fill="#dbe1ea"/>
+          <rect x="18" y="170" width="60" height="8" rx="4" fill="#dbe1ea"/>
+          <rect x="18" y="190" width="82" height="22" rx="11" fill="#0c1626"/>
+        </g>
+      </svg>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="tag">AI · Mobile</span>
+        <h3>Language Translator</h3>
+        <p>Speak into your phone, see what you said, and hear it spoken back in another language. Replay it as often as you like. The app supports six languages, including right-to-left Arabic. The backend chains speech-to-text, translation and text-to-speech, and API keys never leave the server.</p>
+        <div class="chips"><span>Expo / React Native</span><span>Next.js on Vercel</span><span>Whisper</span><span>GPT-4o-mini</span><span>OpenAI TTS</span></div>
+      </div>
+      <svg class="shot" viewBox="0 0 520 260" role="img" aria-label="Translation pipeline: speech to text, translate, text to speech">
+        <rect width="520" height="260" rx="12" fill="#0b4aa2"/>
+        <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+          <rect x="28" y="88" width="124" height="84" rx="12" fill="#fff"/><text x="90" y="124" fill="#0c1626">Speech</text><text x="90" y="144" fill="#4c5666" font-weight="400" font-size="12">to text</text>
+          <rect x="198" y="88" width="124" height="84" rx="12" fill="#fff"/><text x="260" y="124" fill="#0c1626">Translate</text><text x="260" y="144" fill="#4c5666" font-weight="400" font-size="12">6 languages</text>
+          <rect x="368" y="88" width="124" height="84" rx="12" fill="#38c4ff"/><text x="430" y="124" fill="#04193d">Speak it</text><text x="430" y="144" fill="#04193d" font-weight="400" font-size="12">back aloud</text>
+        </g>
+        <g stroke="#7fd3ff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M156 130h36m-8-7 8 7-8 7"/><path d="M326 130h36m-8-7 8 7-8 7"/></g>
+        <text x="28" y="52" font-family="Sora,sans-serif" font-size="16" font-weight="700" fill="#fff">One tap, three AI steps</text>
+        <text x="28" y="214" font-family="Inter,sans-serif" font-size="12" fill="#c2d1e6">English · Spanish · French · German · Mandarin · Arabic</text>
+      </svg>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a project runs</h2>
+      <p class="lead">Short cycles you can see. You get working software early, not a long silence and a big reveal.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band founder work" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Senior engineering, without the agency layers</h2>
+      <p class="lead">Alpha Tronex is led by Alpha Thiam, a full-stack engineer who has spent more than twenty years building software where mistakes are costly: insurance portals, medical records and financial reporting. You work directly with the person who writes and runs your code.</p>
+      <div class="creds">
+        <div><b>Johns Hopkins University</b><span>Certificate in Applied Generative AI, 2026</span></div>
+        <div><b>U.S. Air Force veteran</b><span>Eglin AFB, 1989–1993</span></div>
+        <div><b>B.S. Computer Science</b><span>Microsoft Certified Professional</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:20px">Where that experience comes from</h3>
+      <div class="bars" id="bars"></div>
     </div>
   </div>
+</section>
 
-  <!-- Projects -->
-  <p class="section-label">Projects</p>
-  <div class="cards">
-
-    <a class="card" href="https://assistant.alphatronex.com" target="_blank" rel="noopener">
-      <div class="card-header">
-        <span class="card-icon">🤖</span>
-        <span class="card-title">Personal Assistant</span>
-      </div>
-      <p class="card-desc">
-        Daily morning brief via Telegram — calendar, email, YouTube TL;DRs,
-        and recurring reminders. WhatsApp reply suggestions with one-tap approval.
-      </p>
-      <span class="card-tag">Python · FastAPI · LangGraph</span>
-    </a>
-
-    <a class="card" href="https://fais.alphatronex.com" target="_blank" rel="noopener">
-      <div class="card-header">
-        <span class="card-icon">⚖️</span>
-        <span class="card-title">FAIS</span>
-      </div>
-      <p class="card-desc">
-        Case management system for affidavits and child support worksheets,
-        with AI-assisted document intake and admin query tools.
-      </p>
-      <span class="card-tag">Node · Express · Angular</span>
-    </a>
-
-    <a class="card" href="https://quizmaster.alphatronex.com" target="_blank" rel="noopener">
-      <div class="card-header">
-        <span class="card-icon">🧠</span>
-        <span class="card-title">Quiz Master</span>
-      </div>
-      <p class="card-desc">
-        Islamic quiz app with student accounts, quiz history, and an admin
-        dashboard for managing quizzes and users.
-      </p>
-      <span class="card-tag">Angular · Express · MongoDB</span>
-    </a>
-
-    <a class="card" href="https://status.alphatronex.com" target="_blank" rel="noopener">
-      <div class="card-header">
-        <span class="card-icon">📡</span>
-        <span class="card-title">Uptime Monitor</span>
-      </div>
-      <p class="card-desc">
-        Real-time status page tracking uptime across all self-hosted services.
-      </p>
-      <span class="card-tag">Uptime Kuma</span>
-    </a>
-
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a process that should run itself?</h2>
+      <p class="lead">Tell us what's slow, manual or held together with spreadsheets. We'll reply with a plan, a timeline and a fixed first step.</p>
+    </div>
+    <div class="card">
+      <a href="mailto:alphatronex@gmail.com">alphatronex@gmail.com<span>Email, usually answered within one business day</span></a>
+      <a href="tel:+18136009263">(813) 600-9263<span>Phone, Eastern time</span></a>
+      <button class="copy" id="copy" type="button">Copy email address</button>
+    </div>
   </div>
+</section>
 
-  <footer>© 2026 Alpha Thiam · Hetzner VPS · nginx · Docker</footer>
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 Alpha Tronex LLC · A Florida limited liability company</span>
+    <span>Ruskin, Florida · Tampa Bay</span>
+  </div>
+</footer>
 
+<script>
+{
+  const ic = {
+    web:'<rect x="4" y="8" width="40" height="30" rx="5" fill="#0b4aa2"/><rect x="4" y="8" width="40" height="7" rx="3" fill="#38c4ff"/><rect x="10" y="21" width="16" height="4" rx="2" fill="#fff"/><rect x="10" y="29" width="24" height="4" rx="2" fill="#fff"/>',
+    mob:'<rect x="13" y="3" width="22" height="42" rx="6" fill="#0b4aa2"/><rect x="16" y="8" width="16" height="30" rx="3" fill="#fff"/><rect x="19" y="13" width="10" height="4" rx="2" fill="#38c4ff"/>',
+    ai:'<circle cx="24" cy="24" r="10" fill="#0b4aa2"/><g stroke="#38c4ff" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M10 38l4-4"/></g><circle cx="24" cy="24" r="4" fill="#fff"/>',
+    ops:'<rect x="6" y="6" width="36" height="12" rx="4" fill="#0b4aa2"/><rect x="6" y="22" width="36" height="12" rx="4" fill="#0b4aa2"/><circle cx="14" cy="12" r="2.5" fill="#38c4ff"/><circle cx="14" cy="28" r="2.5" fill="#38c4ff"/><path d="M24 38v6M16 44h16" stroke="#0b4aa2" stroke-width="3" stroke-linecap="round"/>'
+  };
+  const svc = [
+    ['web','Web applications','Customer portals, internal tools and SaaS products, built to be fast, accessible and easy to maintain for years.','Angular · TypeScript · Node.js · .NET'],
+    ['mob','Mobile apps','iOS and Android apps from one codebase, through TestFlight and app store submission.','Expo · React Native · EAS'],
+    ['ai','AI agents & automation','LLM features that do real work: document reading, natural-language search, tool-calling agents, with accuracy measured before release.','OpenAI · LangChain · RAG · evals'],
+    ['ops','Cloud, CI/CD & hosting','Dockerised deploys, automated pipelines and encrypted, per-client hosting, so production changes only after checks pass.','Docker · GitHub Actions · Hetzner · Azure']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([i,t,d,s]) =>
+    `<div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p><small>${s}</small></div>`).join('');
+
+  const steps = [
+    ['Discover','A working session on the process, the data and what success looks like. You get a written scope and price.'],
+    ['Build','Weekly demos on a live dev site. You see progress and steer it as it happens.'],
+    ['Ship','Tested, documented and deployed through CI/CD to hosting you own.'],
+    ['Automate','Add AI and automation where it pays off, measure the results, and keep improving.']
+  ];
+  document.getElementById('steps').innerHTML = steps.map(([t,d]) =>
+    `<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const roles = [
+    ['Willis Towers Watson','Lead developer, healthcare insurance and retiree portals','2018–2025',7],
+    ['DataLink Software','Lead architect, healthcare EMR and help desk platforms','2015–2016',2],
+    ['AAA South','Senior web developer, multi-carrier insurance portal','2008–2011',3],
+    ['FELD Inc. · New York Life','Purchasing system rewrite, flagship insurance site','2011–2013',2],
+    ['Alpha Tronex LLC','FAIS, Quiz Master, Language Translator','Now',1.5,1]
+  ];
+  document.getElementById('bars').innerHTML = roles.map(([c,r,y,w,now]) =>
+    `<div class="row${now?' now':''}"><strong>${c}</strong><span>${y}</span><div class="bar"><i style="width:${Math.round(w/7*100)}%"></i></div><span style="grid-column:1/-1">${r}</span></div>`).join('');
+
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('alphatronex@gmail.com'); btn.textContent = 'Copied'; }
+    catch { btn.textContent = 'alphatronex@gmail.com'; }
+    setTimeout(() => btn.textContent = 'Copy email address', 2500);
+  });
+}
+</script>
 </body>
 </html>

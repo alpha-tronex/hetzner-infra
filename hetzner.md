@@ -470,8 +470,17 @@ proxied to a container like every other vhost above. Source lives in
 [splash/](./splash/) in this repo; deploy with:
 
 ```
-rsync -a splash/ hetzner:/var/www/alphatronex/
+rsync -rt splash/index.html splash/favicon.svg hetzner:/var/www/alphatronex/
+ssh hetzner 'chmod 644 /var/www/alphatronex/*'
 ```
+
+(macOS's built-in rsync has no `--chmod`, so permissions are set over ssh.) Since
+2026-12-12 it serves the Alpha Tronex LLC company page (services, FAIS, Quiz
+Master, Language Translator, contact). The previous page is in git history and in
+`~/backups/alphatronex-splash-20261212-022533.tgz` on the server. Certificate
+covers apex + www and expires 2027-01-27 (Certbot renews it).
+`splash/quizmaster-privacy.html` is in the repo but not deployed; Quiz Master
+serves its own `/privacy`.
 
 See [nginx/alphatronex.com.conf](./nginx/alphatronex.com.conf) for the vhost.
 
