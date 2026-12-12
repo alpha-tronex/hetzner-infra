@@ -1,0 +1,10 @@
+{
+  "name": "alphatronex-intake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contact form endpoint for alphatronex.com: stores each request and notifies by Telegram and email.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "nodemailer": "6.10.1" }
+}

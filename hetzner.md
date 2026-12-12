@@ -482,6 +482,43 @@ covers apex + www and expires 2027-01-27 (Certbot renews it).
 `splash/quizmaster-privacy.html` is in the repo but not deployed; Quiz Master
 serves its own `/privacy`.
 
+### Contact form (alphatronex-intake)
+
+Added 2026-12-12. The splash page's "Send a request" form posts JSON to
+`https://alphatronex.com/api/contact`, the one dynamic path on the root domain.
+nginx proxies it to the **alphatronex-intake** container (`127.0.0.1:8400`),
+allows POST only, and limits each IP to about 6 requests a minute (zone
+`contact_form`). Source is [intake/](./intake/) in this repo; on the server it
+lives in `/opt/alphatronex-intake` (no git checkout, copied with rsync).
+
+Each request is appended to `/opt/alphatronex-intake/data/submissions.jsonl`
+(mode 600) **before** any notification, so a Telegram or SMTP failure loses
+nothing. It is then sent to Telegram (@alphatronexbot, same bot and chat as the
+backup alerts) and emailed to alphatronex@gmail.com with Reply-To set to the
+sender. Bots are dropped silently: a hidden honeypot field, forms submitted under
+3 seconds after page load, and more than 5 requests an hour per IP (429).
+
+Secrets are in `/opt/alphatronex-intake/.env` (mode 600, never committed; template
+`intake/.env.example`). Telegram values were copied from
+`~/.fais-backup-alert.env`. **Email currently sends through the FAIS Google
+Workspace SMTP account** (same `SMTP_*` as `/opt/fais/server/.env.production`),
+so it arrives from a faislaw.com address. Swap the four `SMTP_*` lines for an
+Alpha Tronex mailbox when one exists, then `docker compose up -d`.
+
+Deploy or update:
+
+```
+rsync -rt --exclude node_modules --exclude '*.test.js' --exclude data --exclude .env intake/ hetzner:/opt/alphatronex-intake/
+ssh hetzner 'cd /opt/alphatronex-intake && docker compose -f docker-compose.prod.yml up -d --build'
+```
+
+Check: `docker logs alphatronex-intake --tail 20` shows one line per request
+(`stored=… telegram=… email=…`); health is `curl -s http://127.0.0.1:8400/api/contact/health`.
+Tests: `cd intake && npm test` (local, no Telegram or SMTP needed).
+Read requests: `ssh hetzner 'tail -n 20 /opt/alphatronex-intake/data/submissions.jsonl'`.
+The first entry (2026-12-12, "Test from Claude", test@example.com) was the
+deploy check.
+
 See [nginx/alphatronex.com.conf](./nginx/alphatronex.com.conf) for the vhost.
 
 ---
@@ -663,6 +700,7 @@ CSS went out uncompressed. Check a site with
 | quizmaster-app | Docker | 8020 | https://quizmaster.alphatronex.com |
 | quizmaster-mongo | Docker | 27017 | internal only (compose network) |
 | tts-service | Docker | 8300 | https://tts.alphatronex.com (only `/speak` and `/health`) |
+| alphatronex-intake | Docker | 8400 | https://alphatronex.com/api/contact (contact form on the splash page; POST only, rate-limited) |
 
 ---
 

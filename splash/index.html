@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpha Tronex LLC</title>
-<meta name="claude:search" content="Splash page for Alpha Tronex LLC, a software development company that builds web apps, mobile apps and AI automation. A bold blue hero with an illustrated browser window and phones linked by circuit lines, then services, featured projects, a four-step process, the founder's background and a contact band. A company homepage or agency landing page.">
+<meta name="claude:search" content="Splash page for Alpha Tronex LLC, a software development company that builds web apps, mobile apps and AI automation. A bold blue hero with an illustrated browser window and phones linked by circuit lines, then services, featured projects, a four-step process, the founder's background and a contact band with a project request form. A company homepage or agency landing page.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,9 +124,35 @@ nav ul a:hover{color:#fff;background:rgba(255,255,255,.08)}
 
 /* contact */
 .contact{background:var(--deep);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
 .contact p.lead{color:#d6e2f2;margin-top:16px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;display:grid;gap:14px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;display:grid;gap:14px;margin-top:28px}
+.form{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 20px 50px rgba(2,12,32,.35)}
+.form h3{font-size:24px}
+.form label,.form legend{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form em{font-style:normal;font-weight:400;color:var(--mute)}
+.form input,.form select,.form textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+.form textarea{resize:vertical;min-height:120px}
+.form :is(input,select,textarea):focus-visible{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--blue)}
+.form [aria-invalid=true]{border-color:#d93a2b}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:block;font-weight:500}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{justify-self:start;background:var(--blue);color:#fff;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.send:hover{background:#093d87}
+.send:disabled{opacity:.6;cursor:wait}
+.status{font-weight:600;min-height:1.2em}
+.status.ok{color:light-dark(#0b7a43,#5fd39a)}
+.status.err{color:light-dark(#b42318,#ff8a7a)}
+.err-msg{color:light-dark(#b42318,#ff8a7a);font-weight:500;font-size:14px}
+.fine{font-size:13px;color:var(--mute)}
 .card a{text-decoration:none;font-weight:600;font-size:18px;overflow-wrap:anywhere}
 .card span{display:block;color:#b9c9de;font-size:14px;font-weight:400}
 .copy{justify-self:start;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
@@ -397,6 +423,7 @@ footer.band{padding-block:24px}
         <div><b>U.S. Air Force veteran</b><span>Eglin AFB, 1989–1993</span></div>
         <div><b>B.S. Computer Science</b><span>Microsoft Certified Professional</span></div>
       </div>
+      <a class="live" href="https://www.linkedin.com/in/alpha-thiam-26509545/" rel="noopener">Alpha Thiam on LinkedIn ↗</a>
     </div>
     <div>
       <h3 style="margin-bottom:20px">Where that experience comes from</h3>
@@ -409,20 +436,46 @@ footer.band{padding-block:24px}
   <div class="wrap">
     <div>
       <h2>Have a process that should run itself?</h2>
-      <p class="lead">Tell us what's slow, manual or held together with spreadsheets. We'll reply with a plan, a timeline and a fixed first step.</p>
+      <p class="lead">Tell us what's slow, manual or held together with spreadsheets. We'll reply within one business day with a plan, a timeline and a fixed first step.</p>
+      <div class="card">
+        <a href="mailto:alphatronex@gmail.com">alphatronex@gmail.com<span>Or email us directly</span></a>
+        <a href="tel:+18136009263">(813) 600-9263<span>Phone, Eastern time</span></a>
+        <a href="https://www.linkedin.com/in/alpha-thiam-26509545/" rel="noopener">LinkedIn ↗<span>Connect with Alpha Thiam</span></a>
+        <button class="copy" id="copy" type="button">Copy email address</button>
+      </div>
     </div>
-    <div class="card">
-      <a href="mailto:alphatronex@gmail.com">alphatronex@gmail.com<span>Email, usually answered within one business day</span></a>
-      <a href="tel:+18136009263">(813) 600-9263<span>Phone, Eastern time</span></a>
-      <button class="copy" id="copy" type="button">Copy email address</button>
-    </div>
+    <form id="intake" class="form" novalidate>
+      <h3>Send a request</h3>
+      <div class="two">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" maxlength="100" required></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label for="f-company"><span>Company <em>optional</em></span><input id="f-company" name="company" autocomplete="organization" maxlength="150"></label>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="opts" id="f-need"></div>
+      </fieldset>
+      <label for="f-timeline"><span>Timeline <em>optional</em></span>
+        <select id="f-timeline" name="timeline">
+          <option value="">Choose one</option>
+          <option>As soon as possible</option>
+          <option>In 1–3 months</option>
+          <option>Just exploring</option>
+        </select>
+      </label>
+      <label for="f-message">What should we know?<textarea id="f-message" name="message" rows="5" maxlength="5000" required placeholder="What you want built or automated, and what it should fix."></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn send" id="f-send" type="submit">Send request</button>
+      <p class="status" id="f-status" role="status" aria-live="polite"></p>
+      <p class="fine">We use your details only to reply to this request.</p>
+    </form>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
     <span>© 2026 Alpha Tronex LLC · A Florida limited liability company</span>
-    <span>Ruskin, Florida · Tampa Bay</span>
+    <span>Ruskin, Florida · Tampa Bay · <a href="https://www.linkedin.com/in/alpha-thiam-26509545/" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>
 
@@ -467,6 +520,77 @@ footer.band{padding-block:24px}
     try { await navigator.clipboard.writeText('alphatronex@gmail.com'); btn.textContent = 'Copied'; }
     catch { btn.textContent = 'alphatronex@gmail.com'; }
     setTimeout(() => btn.textContent = 'Copy email address', 2500);
+  });
+
+  // Intake form -> POST /api/contact (alphatronex-intake on the server)
+  const needs = ['Web app','Mobile app','AI or automation','Hosting or DevOps','Not sure yet'];
+  document.getElementById('f-need').innerHTML = needs.map((n, i) =>
+    `<label for="need-${i}"><input type="radio" id="need-${i}" name="need" value="${n}"><span>${n}</span></label>`).join('');
+
+  const form = document.getElementById('intake');
+  const status = document.getElementById('f-status');
+  const sendBtn = document.getElementById('f-send');
+  const shownAt = Date.now();
+  const fallback = 'We couldn’t send that. Please email alphatronex@gmail.com instead.';
+
+  const clearErrors = () => {
+    form.querySelectorAll('.err-msg').forEach(e => e.remove());
+    form.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  };
+  const showErrors = errs => {
+    let first;
+    for (const [k, msg] of Object.entries(errs)) {
+      const el = form.elements[k];
+      const field = el && (el.length && !el.tagName ? document.getElementById('f-need') : el);
+      if (!field) continue;
+      if (field.tagName) field.setAttribute('aria-invalid', 'true');
+      const p = document.createElement('span');
+      p.className = 'err-msg';
+      p.textContent = msg;
+      (field.closest('label') || field).after(p);
+      first = first || field;
+    }
+    if (first && first.focus) first.focus();
+  };
+  const check = d => {
+    const e = {};
+    if (!d.name.trim()) e.name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email = 'Please enter a valid email address.';
+    if (d.message.trim().length < 10) e.message = 'Please tell us a little more (at least 10 characters).';
+    return e;
+  };
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    clearErrors();
+    status.className = 'status';
+    status.textContent = '';
+    const d = Object.fromEntries(new FormData(form));
+    d.t = shownAt;
+    const errs = check(d);
+    if (Object.keys(errs).length) return showErrors(errs);
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        form.reset();
+        status.className = 'status ok';
+        status.textContent = 'Thanks, your request is in. We’ll reply within one business day.';
+      } else if (j.errors) {
+        showErrors(j.errors);
+      } else {
+        status.className = 'status err';
+        status.textContent = j.error || fallback;
+      }
+    } catch {
+      status.className = 'status err';
+      status.textContent = fallback;
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send request';
+    }
   });
 }
 </script>
