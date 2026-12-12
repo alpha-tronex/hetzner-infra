@@ -1,0 +1,18 @@
+# alphatronex.com contact form. Deployed to /opt/alphatronex-intake on the
+# shared box; nginx proxies https://alphatronex.com/api/contact here.
+services:
+  intake:
+    build: .
+    container_name: alphatronex-intake
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:8400:8000"
+    volumes:
+      - ./data:/data
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
