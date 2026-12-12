@@ -743,6 +743,36 @@ Docker volume: quizmaster_mongo_data  →  /data/db (quizmaster-mongo container)
 server/.env.production                  — secrets (JWT_SECRET); git-ignored, not in this repo
 ```
 
+### Disk space
+
+The 38 GB disk fills up mostly with Docker. Docker build cache grows with every
+deploy, since nothing prunes it automatically. **2026-12-12 cleanup: 91% → 67% used
+(33 → 24 GB, 12 GB free)**:
+
+- Build cache: 11 GB, `docker builder prune -af`. It rebuilds as needed; the next
+  build of each app is just slower.
+- Unused images: `mcr.microsoft.com/playwright:v1.58.2-jammy`, `mongo:7`
+  (superseded by mongo 8), `python:3-slim`, and the duplicate `minio/minio:latest` tag.
+- 12 anonymous volumes, 1.3 GB, `docker volume prune -f`. They were MongoDB
+  data dirs (with their empty configdb partners) left behind by each FAIS
+  restore test: `fais-restore-test.sh` removes its throwaway container with
+  `docker rm -f` but without `-v`, and the mongo image always creates two
+  anonymous volumes. **Fixed the same day** (`docker rm -f -v`, FAIS repo
+  `deploy/fais-restore-test.sh`), installed on both servers, and verified by a
+  run on each that left no volumes. fais-clients had 10 of these leftovers on
+  its encrypted volume (632 MB, three restored copies of the firm database);
+  those were removed too.
+- apt cache and the npm cache in `~alphathiam/.npm` (about 420 MB).
+
+Kept on purpose: the FAIS deploy script's last 3 `fais-app:<sha>` builds per
+target, which `deploy.sh … rollback` needs. They share most of their layers. The
+journal (about 420 MB) is within its limits.
+
+To check: `df -h /` and `docker system df`. To repeat the safe part: `docker
+builder prune -af && docker volume prune -f`. `volume prune` removes only
+anonymous volumes that no container uses; named volumes such as
+`fais_mongo_data` are never touched.
+
 ---
 
 ## Outbound traffic
