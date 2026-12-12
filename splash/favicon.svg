@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0d0d0d"/>
-  <text x="16" y="23" font-family="-apple-system,BlinkMacSystemFont,sans-serif"
-        font-weight="800" font-size="21" fill="#6ee7b7" text-anchor="middle">A</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b4aa2"/>
+  <path d="M26 10h12l17 44H44l-3.5-9.5h-17L20 54H9z" fill="#fff"/>
+  <path d="M32 10h6l17 44H44z" fill="#b9c6d8"/>
+  <path d="M26.5 37h11l-5.5-15z" fill="#0b4aa2"/>
+  <ellipse cx="32" cy="36" rx="27" ry="8" fill="none" stroke="#38c4ff" stroke-width="3.5" transform="rotate(-16 32 36)"/>
 </svg>
